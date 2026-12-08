@@ -12,3 +12,6 @@ pip install -r requirements.txt
 Run test 
 python -m pytest tests/test_get_clothes.py -s
 -s to show the print
+
+Working on:
+- Making the getting clothing set more reusable and testable, like more comprehensive get clothes when the style is casual or not casual instead of just if else
