@@ -5,12 +5,12 @@ from mcp.server import MCPServer
 
 from services.clothing_service import get_clothes_tool
 from services.build_clothing_set_service import find_clothing_set
-
+from mcp.types import ToolAnnotations
 
 mcp = MCPServer("ClothingAssistant")
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
 def search_clothes(
     brand: str = "",
     item_type: str = "",
@@ -43,7 +43,7 @@ def search_clothes(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
 def create_clothing_set(
     total_budget: float | None = None,
     shirt_allocation_percentage: float | None = None,

@@ -13,5 +13,8 @@ Run test
 python -m pytest tests/test_get_clothes.py -s
 -s to show the print
 
+Dev mcp:
+ mcp dev mcp_server.py 
+
 Working on:
 - Making the getting clothing set more reusable and testable, like more comprehensive get clothes when the style is casual or not casual instead of just if else
