@@ -1,4 +1,5 @@
 
+import traceback
 from typing import Any
 
 from mcp.server import MCPServer
@@ -32,15 +33,20 @@ def search_clothes(
         sort_order: 'cheapest' or 'expensive'.
         limit: Number of products to return, from 1 to 20.
     """
-    return get_clothes_tool(
-        brand=brand,
-        item_type=item_type,
-        color=color,
-        price_floor=price_floor,
-        price_ceiling=price_ceiling,
+    try:
+        return get_clothes_tool(
+            brand=brand,
+            item_type=item_type,
+            color=color,
+            price_floor=price_floor,
+            price_ceiling=price_ceiling,
         sort_order=sort_order,
         limit=limit,
     )
+    except Exception as e:
+        print("SEARCH CLOTHES ERROR:", repr(e), flush=True)
+        traceback.print_exc()
+        raise
 
 
 @mcp.tool(annotations=ToolAnnotations(read_only_hint=True))

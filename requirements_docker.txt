@@ -1,0 +1,6 @@
+
+agentscope==2.0.11
+mcp==2.3.0
+openai==3.46.0
+pymongo[srv]==4.18.2
+python-dotenv==1.2.3

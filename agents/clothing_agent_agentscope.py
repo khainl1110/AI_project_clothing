@@ -18,6 +18,7 @@ def build_mcp_client():
             command="python",
             args=["mcp_server.py"],
             cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            env=dict(os.environ), # pass the current environment variables to the subprocess
         ),
     )
 
